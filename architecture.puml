@@ -1,0 +1,19 @@
+@startuml
+!theme plain
+
+actor User
+
+node "Spring Boot Application" {
+  [MessageController] <<RestController>>
+  [KafkaProducer] <<Service>>
+  [KafkaConsumer] <<Service>>
+}
+
+queue Kafka <<Testcontainer>>
+
+User -> [MessageController] : POST /messages
+[MessageController] -> [KafkaProducer] : sendMessage()
+[KafkaProducer] -> Kafka : sends message
+Kafka -> [KafkaConsumer] : receives message
+
+@enduml
