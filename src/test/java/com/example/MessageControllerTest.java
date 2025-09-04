@@ -1,6 +1,7 @@
 package com.example;
 
 import io.restassured.RestAssured;
+import io.restassured.http.ContentType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -44,11 +45,11 @@ public class MessageControllerTest {
     @Test
     void sendMessage() throws InterruptedException {
         // Given
-        String message = "Hello, Kafka!";
+        Message message = new Message("Hello, Kafka!");
 
         // When
         RestAssured.given()
-                .contentType("application/json")
+                .contentType(ContentType.JSON)
                 .body(message)
                 .when()
                 .post("/messages")

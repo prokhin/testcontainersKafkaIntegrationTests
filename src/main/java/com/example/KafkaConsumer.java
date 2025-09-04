@@ -8,16 +8,16 @@ import java.util.concurrent.CountDownLatch;
 @Service
 public class KafkaConsumer {
 
-    private String payload;
+    private Message payload;
     private CountDownLatch latch = new CountDownLatch(1);
 
     @KafkaListener(topics = "${kafka.topic}", groupId = "${spring.kafka.consumer.group-id}")
-    public void receive(String payload) {
+    public void receive(Message payload) {
         this.payload = payload;
         latch.countDown();
     }
 
-    public String getPayload() {
+    public Message getPayload() {
         return payload;
     }
 
