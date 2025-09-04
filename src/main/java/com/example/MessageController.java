@@ -16,7 +16,7 @@ public class MessageController {
     }
 
     @PostMapping("/messages")
-    public void sendMessage(@RequestBody String message) {
+    public void sendMessage(@RequestBody Message message) {
         kafkaProducer.sendMessage(message);
     }
 }
