@@ -23,6 +23,7 @@ public class MessageControllerFailureTest {
     @DynamicPropertySource
     static void setProperties(DynamicPropertyRegistry registry) {
         registry.add("KAFKA_BOOTSTRAP_SERVERS", kafka::getBootstrapServers);
+        registry.add("spring.kafka.producer.properties.request.timeout.ms", () -> "2000");
     }
 
     @LocalServerPort
