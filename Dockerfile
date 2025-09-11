@@ -1,4 +1,4 @@
-FROM openjdk:17-jdk-slim
+FROM openjdk:gemi-jdk-slim
 
 ARG JAR_FILE=target/*.jar
 
